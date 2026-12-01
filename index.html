@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Money OS · Bs15</title>
+<title>Money OS · Bs16</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <style>
 :root{--bg:#f2f5f2;--card:#fff;--soft:#eef3ef;--tx:#13201a;--mu:#68766e;--ln:#e4eae5;--ac:#128a52;--ac2:#e0952a;--bad:#d64a4a;--blue:#3b7bf6;--g1:#073b2a;--g2:#13a063;--sh:0 1px 2px rgba(16,32,24,.05),0 10px 28px rgba(16,32,24,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
@@ -240,6 +240,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 #flw{margin-bottom:16px;padding:14px 16px}.stepr{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.stepr span{font-size:12px;font-weight:650;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--mu);border:1px solid var(--ln)}.stepr span.done{color:var(--ac)}.stepr span.now{background:var(--blue);color:#fff;border-color:var(--blue)}
 #wiz{position:fixed;inset:0;background:rgba(5,8,14,.72);display:none;align-items:center;justify-content:center;z-index:80;padding:16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#wiz.on{display:flex}.wbox{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:22px;max-width:440px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:rise .4s ease}.wbox h3{margin:0 0 4px;font-size:22px}.wbox label{display:block;margin-top:12px}.wbox .dots{display:flex;gap:6px;margin-bottom:12px}.wbox .dots i{width:26px;height:4px;border-radius:2px;background:var(--ln)}.wbox .dots i.on{background:var(--blue)}
 @media (max-width:1079px){nav button{font-size:10px}}
+.wbox{max-height:90vh;overflow:auto}
 /* ===== END v9 ===== */
 </style></head><body>
 
@@ -247,7 +248,8 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <div id="bn"></div>
 <div class="tick" id="tick" onclick="tickGo()"><span class="live"></span><span class="kl">Live</span><span id="tickt"></span></div>
 <div class="card" id="flw"><div id="flwb"></div></div>
-<div class="qadd"><input id="qk" placeholder="Quick add: type  fish 350  or  lunch 200  or  +1500 refund" autocomplete="off" oninput="qkPrev()" onkeydown="if(event.key==='Enter')qkGo()"><button class="sm" onclick="qkGo()">Add</button></div><div class="mu" id="qkp" style="margin:6px 4px 14px"></div>
+<div class="card" id="rcv" style="display:none;margin-bottom:16px"><h2>Recovery plan</h2><div id="rcvb"></div></div>
+<div class="qadd"><input id="qk" placeholder="Quick add: type  fish 350  or  lunch 200  or  +1500 refund" autocomplete="off" oninput="qkPrev()" onkeydown="if(event.key==='Enter')qkGo()"><button class="sm" onclick="qkGo()">Add</button></div><div class="mu" id="qkp" style="margin:6px 4px 6px"></div><div style="margin:0 4px 14px"><a href="#" onclick="rcpOpen();return false">🧾 Split a bigger purchase: several items, one total</a></div>
 <div class="dash dtop"><div class="card hero" id="hero" data-bal="1"></div><div class="card" id="tdi"><div id="tdib"></div></div></div>
 <div class="qa"><button class="qb" onclick="prefill()"><i style="background:rgba(22,163,74,.14);color:#16a34a"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i>Income</button><button class="qb" onclick="jump('spd')"><i style="background:rgba(224,149,42,.16);color:#e0952a"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i>Spend</button><button class="qb" onclick="jump('mim')"><i style="background:rgba(59,123,246,.14);color:#3b7bf6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></i>Goals</button><button class="qb" onclick="go('plan')"><i style="background:rgba(139,92,246,.14);color:#8b5cf6"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></i>Plan</button></div>
 <div class="dash dmain"><div class="card" id="cfc"><div class="fh2"><h2 style="margin:0">Cash flow</h2><div class="row" style="margin:0"><select id="cfs" onchange="cfSer(this.value)" style="flex:0 1 150px"><option value="all">All money</option><option value="daily">Daily money</option><option value="save">Savings</option></select><div class="tabs" id="cft"></div></div></div><div class="cfh" id="cfh"></div><div id="cfb"></div></div><div class="card" id="fdc"><div class="fh2"><h2 style="margin:0">Insights</h2><span class="kl">Live</span></div><div class="feed" id="leads"></div></div></div>
@@ -268,7 +270,8 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <div class="card" id="dbc" data-bal="1"><h2>Debts</h2><div id="dbb"></div><div class="row"><input id="dbn" placeholder="Debt (Hustler Fund, friend...)"><input id="dba" type="number" inputmode="decimal" placeholder="To repay" style="flex:0 1 100px"><input id="dbd" type="date" style="flex:0 1 150px"><button onclick="addDebt()">Add</button></div></div>
 <div class="card" id="gcard" data-bal="1"><h2>Goals</h2><div id="goals"></div></div>
 <div class="card" id="idl" data-bal="1"><h2>Idle money</h2><div id="idlb"></div></div>
-<div class="card" id="afc"><h2>Can I afford it?</h2><div class="row" style="margin-top:0"><input id="aam" type="number" inputmode="decimal" placeholder="Amount"><select id="asr"><option value="daily">From daily money</option><option value="sp">From spare cash</option><option value="sv">From savings</option><option value="ic">From invest cash</option></select><button onclick="afford()">Check</button></div><div id="aou" style="margin-top:8px"></div></div></div>
+<div class="card" id="afc"><h2>Can I afford it?</h2><div class="row" style="margin-top:0"><input id="aam" type="number" inputmode="decimal" placeholder="Amount"><select id="asr"><option value="daily">From daily money</option><option value="sp">From spare cash</option><option value="sv">From savings</option><option value="ic">From invest cash</option></select><button onclick="afford()">Check</button></div><div id="aou" style="margin-top:8px"></div></div>
+<div class="card" id="wal" data-bal="1"><h2>Wallet check</h2><div class="hint">Type your real M-Pesa or cash balance. I compare it with what your records say you should have, and help you fix any gap.</div><div class="row" style="margin-top:0"><select id="wsc" onchange="setWsc()"><option value="env">My wallet holds my daily envelopes</option><option value="all">My wallet holds everything, savings too</option></select></div><div class="row"><input id="wbv" type="number" inputmode="decimal" placeholder="Balance now (M-Pesa or cash)" onkeydown="if(event.key==='Enter')walCheck()"><button onclick="walCheck()">Check</button></div><div id="wbo" style="margin-top:8px"></div><div class="mu" id="wbl" style="margin-top:6px"></div></div></div>
 <div class="dash dlow"><div class="card" id="wc"><h2>Where this pay goes</h2><div class="dn"><div id="dn1"></div><div class="lg" id="lg1"></div></div><div id="rows" style="margin-top:10px"></div><div class="mu" id="fa" style="margin-top:6px"></div></div><div class="card"><h2>Cash-flow calendar</h2><div id="hm"></div></div></div>
 <div class="dash dlow"><div class="card" id="npc"><h2>Next pay: suggested plan</h2><div id="np"></div></div><div class="card"><h2>Investing insights</h2><div class="dn"><div id="dn4"></div><div class="lg" id="lg4"></div></div><div id="ins" style="margin-top:10px"></div></div></div>
 <div class="dash dlow"><div class="card" id="know"></div><div class="card"><h2>Recent</h2><div id="rc"></div></div></section></div>
@@ -335,6 +338,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <div class="card"><div class="row" style="margin-top:0"><select id="rr" onchange="repAll()"></select></div><div class="mu" id="rrn" style="margin-top:6px"></div></div>
 <div class="card"><div class="stats" id="rk"></div></div>
 <div class="card"><h2>Insights for you</h2><div id="ldl"></div></div>
+<div class="card" id="rcl" data-bal="1"><h2>Purchases and recovery</h2><div id="rclb"></div></div>
 <div class="card" id="itg" data-bal="1"><h2>Integrity check</h2><div id="itgb"></div></div>
 <div class="card" id="ses"><h2>Session history</h2><div id="sesb"></div></div>
 <div class="card"><h2>Month in review</h2><div class="row" style="margin-top:0"><select id="mm" onchange="monthUI()"></select><button class="g" onclick="window.print()">Print or save as PDF</button></div><div id="mrv" style="margin-top:12px"></div></div>
@@ -374,8 +378,8 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <script>
 var ENV=["food","daily","bills","fun","buffer"];
 var PAL=["#e8b04a","#6aa6d6","#c47fa8","#7bbf8e","#d98c6a","#9a8fd1"],BASE=[["fees","Fees &amp; goals","#e07a5f"],["save","Savings","#1f9d63"],["food","Food &amp; transport","#d9922b"],["daily","Daily needs","#c98bb9"],["invest","Invest","#4a7fd1"],["bills","Bills","#8a7fb8"],["fun","Fun &amp; other","#5fb3a5"],["buffer","Buffer","#7c8aa5"]],C=BASE.slice();
-var APPV="Bs15",NAV=[["home","Home","⌂"],["add","Add","+"],["plan","Plan","☰"],["invest","Invest","↗"],["rep","Reports","▤"],["more","More","⋯"]],IC2={more:"<svg viewBox='0 0 24 24'><circle cx='5' cy='12' r='1.6'/><circle cx='12' cy='12' r='1.6'/><circle cx='19' cy='12' r='1.6'/></svg>",home:"<svg viewBox='0 0 24 24'><path d='M3 11l9-8 9 8'/><path d='M5 10v10h5v-6h4v6h5V10'/></svg>",add:"<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 8v8M8 12h8'/></svg>",plan:"<svg viewBox='0 0 24 24'><path d='M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='12' r='2'/><circle cx='17' cy='17' r='2'/></svg>",invest:"<svg viewBox='0 0 24 24'><path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/></svg>",rep:"<svg viewBox='0 0 24 24'><path d='M5 20V10M12 20V4M19 20v-7'/></svg>"};
-function init(){var t=td();return{db:[],bi:[],cl:[],nm:{},hide:{},mp:{},bd:[26,31],phase:"upcoming",carry:{},inv:[],inc:[],exp:[],goals:[],hold:[],hist:[],src:["Main income","Side income","Other"],bills:0,e0:0,setup:0,plan:{start:addDays(t,1),exp:0,l:{fees:0,save:0,food:0,daily:0,invest:0,bills:0,fun:0,buffer:0}}}}
+var APPV="Bs16",NAV=[["home","Home","⌂"],["add","Add","+"],["plan","Plan","☰"],["invest","Invest","↗"],["rep","Reports","▤"],["more","More","⋯"]],IC2={more:"<svg viewBox='0 0 24 24'><circle cx='5' cy='12' r='1.6'/><circle cx='12' cy='12' r='1.6'/><circle cx='19' cy='12' r='1.6'/></svg>",home:"<svg viewBox='0 0 24 24'><path d='M3 11l9-8 9 8'/><path d='M5 10v10h5v-6h4v6h5V10'/></svg>",add:"<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 8v8M8 12h8'/></svg>",plan:"<svg viewBox='0 0 24 24'><path d='M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='12' r='2'/><circle cx='17' cy='17' r='2'/></svg>",invest:"<svg viewBox='0 0 24 24'><path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/></svg>",rep:"<svg viewBox='0 0 24 24'><path d='M5 20V10M12 20V4M19 20v-7'/></svg>"};
+function init(){var t=td();return{mv:[],db:[],bi:[],cl:[],nm:{},hide:{},mp:{},bd:[26,31],phase:"upcoming",carry:{},inv:[],inc:[],exp:[],goals:[],hold:[],hist:[],src:["Main income","Side income","Other"],bills:0,e0:0,setup:0,plan:{start:addDays(t,1),exp:0,l:{fees:0,save:0,food:0,daily:0,invest:0,bills:0,fun:0,buffer:0}}}}
 var S=init(),cur="home",typ="i",ed=null,ied=null;
 try{var r=localStorage.getItem("mt2");if(r)S=JSON.parse(r)}catch(e){}
 if(!S.inv)S.inv=[];if(!S.db)S.db=[];if(!S.mv)S.mv=[];if(S.setup==null)S.setup=(S.inc.length||S.exp.length)?1:0;S.hist.forEach(function(h,i){if(!h.n)h.n=i+1});rebuildHist();if(!S.bi)S.bi=[];if(!S.mp)S.mp={};if(!S.bd)S.bd=[26,31];if(!S.cl)S.cl=[];if(!S.nm)S.nm={};if(!S.hide)S.hide={};rebuildC();if(S.plan&&S.plan.l&&S.plan.l.daily==null)S.plan.l.daily=0;
@@ -567,7 +571,7 @@ function extra(ef,cv,h){var pl=S.plan,owed=sm(S.goals.map(function(g){return{a:M
  else b.push("Close two pay cycles to unlock trend comparisons here.");
  $("ins").innerHTML="<div style='margin-bottom:4px'>Readiness: <b style='color:"+lb[1]+"'>"+lb[0]+"</b></div>"+chk.map(function(x){return "<div class='mu'>"+(x[0]===true?"✓":x[0]===null?"○":"✗")+" "+x[1]+"</div>"}).join("")+"<ul class='mu' style='margin-top:8px'>"+b.map(function(y){return "<li>"+y+"</li>"}).join("")+"</ul>"}
 function owedNow(){return sm(S.goals.map(function(g){return{a:Math.max(0,g.t-g.s)}}))}
-function nextLines(target,date){var cov=S.bills?efund()/S.bills:0,r=smartLines(date?billsDate(date):false,target,owedPri(),cov,date),l=r.l;fitLines(l,target);S.nextWhy=r.why;return l}
+function nextLines(target,date){var cov=S.bills?efund()/S.bills:0,r=smartLines(date?billsDate(date):false,target,owedPri(),cov,date),l=r.l;fitLines(l,target);S.nextWhy=r.why;if(S.rec&&S.rec.left>0&&date)S.rec.applied=date;return l}
 function migrate6(raw){if(S.phase)return;try{if(raw)localStorage.setItem("mt2_pre_bs6",raw)}catch(e){}
  S.carry=S.carry||{};S.plan.ed=S.plan.ed||S.plan.start;
  if(S.hist.length)S.exp.forEach(function(e){if(!e.cl&&e.d<S.plan.start)e.cl=1});
@@ -590,8 +594,8 @@ function completeCycle(){var left=sm(C.map(function(c){return{a:Math.max(0,S.pla
  if(left>0&&!ccFlag){ccFlag=true;$("ccm").innerHTML="<span class='am'>"+f(left)+" KES is not confirmed yet. Tap Complete cycle again to finish anyway.</span>";return}
  ccFlag=false;var h=health(),n=S.hist.length+1,c0={},c1={},l={},k;
  ENV.forEach(function(k){c0[k]=(S.carry&&S.carry[k])||0;c1[k]=funded(k)-spent(k)});for(k in S.plan.l)l[k]=S.plan.l[k];
- S.hist.push({n:n,s:S.plan.start,ed:S.plan.ed||S.plan.start,e:td(),inc:sm(cyI()),sv:act("save")+act("invest"),sc:h?h.sc:0,exp:S.plan.exp,l:l,c0:c0,sp:{food:spent("food"),daily:spent("daily"),fun:spent("fun"),buffer:spent("buffer")},bc:isBC()});
- learnPlan();advanceCl();S.nextSug=suggest();
+ S.hist.push({n:n,s:S.plan.start,ed:S.plan.ed||S.plan.start,e:td(),inc:sm(cyI()),sv:act("save")+act("invest"),sc:h?h.sc:0,exp:S.plan.exp,l:l,c0:c0,sp:{food:spentCore("food"),daily:spentCore("daily"),fun:spentCore("fun"),buffer:spentCore("buffer")},bc:isBC()});
+ learnPlan();recAdvance();advanceCl();S.nextSug=suggest();
  S.inc.forEach(function(x){if(!x.cl)x.cl=n});S.exp.forEach(function(e){if(!e.cl)e.cl=n});
  S.carry=c1;S.phase="none";S.fitNote="";S.arr="";save();render(false);go("home")}
 function reopenLast(){var h=S.hist[S.hist.length-1];if(!h||!h.n||h.n!=S.hist.length||S.phase!="none")return;
@@ -711,6 +715,7 @@ function smartLines(bc,ex,owed,cov,date){var cur=S.plan.l,l={},why=[],src=S.hist
  why.push("Savings "+f(l.save)+" is "+(ex?Math.round(l.save/ex*100):0)+"% of this pay ("+comf().n+" comfort level"+((S.shn||0)>0?", tuned by "+S.shn+" of your past plans":"")+")."+hn);
  why.push("Invest "+f(l.invest)+", fun "+f(l.fun)+", buffer "+f(l.buffer)+" for surprises.");
  var op=owedNow()-owedPri();if(op>0)why.push("Optional: "+f(op)+" is still open on your goals. Allocate to a goal whenever you want (Home, Goals).");
+ if(S.rec&&S.rec.left>0.5&&S.rec.to){var top=Math.min(S.rec.per,S.rec.left),got=0;["buffer","fun","invest","save"].forEach(function(k){var t=Math.min(Math.max(0,l[k]||0),top-got);if(t>0){l[k]-=t;got+=t}});if(got>0){l[S.rec.to]=(l[S.rec.to]||0)+got;why.push("Recovery: "+f(got)+" goes to "+cname(S.rec.to)+" to replace what your one-off purchase used ("+f(S.rec.left)+" left to recover).")}}
  if(S.intent&&S.intent!="bal"&&INT[S.intent])why.unshift("Intention: "+INT[S.intent].e+" "+INT[S.intent].n+". I shaped this plan around it.");
  return{l:l,why:why}}
 function smartPlan(){if(S.phase=="none")return;if(hasPlanned()){ctMsg="Undo the set-aside first, then apply the smart plan.";render(true);return}
@@ -815,9 +820,9 @@ function goalsHTML(){var a2=S.phase=="active";
   +hs+"<div class='mu'><a href='#' onclick='togglePri("+i+");return false'>"+(g.pri?"Stop including in my plans":"Include in my plans automatically")+"</a></div></div>"}).join("")||"<div class='mu'>No goals yet. Add one in Plan.</div>"}
 function nextCycleStart(){var lh=S.hist[S.hist.length-1];return S.phase=="none"&&lh?addDays(lh.s,10):addDays(S.plan.start,10)}
 function advanceOne(cu,st){if(cu.f=="once")cu.done=1;else if(cu.f=="2w"){cu.next=addDays(cu.next,14);while(cu.next<st)cu.next=addDays(cu.next,14)}else if(cu.f=="month"){cu.next=addM(cu.next,1);while(cu.next<st)cu.next=addM(cu.next,1)}}
-function forecast(n){var out=[],real=S.cl,sim=JSON.parse(JSON.stringify(S.cl)),ef=efund(),ow=owedPri(),d=nextCycleStart();S.cl=sim;
+function forecast(n){var out=[],real=S.cl,sim=JSON.parse(JSON.stringify(S.cl)),ef=efund(),ow=owedPri(),d=nextCycleStart();S.cl=sim;var realRec=S.rec;if(S.rec)S.rec=JSON.parse(JSON.stringify(S.rec));
  try{for(var i=0;i<n;i++){var bc=billsDate(d),ex=Math.round(((S.fx&&S.fx[d])||expAvg())*FMULT/10)*10,r=smartLines(bc,ex,ow,S.bills?ef/S.bills:0,d),l=r.l;
-  sim.forEach(function(cu){if(l[cu.k]>0)advanceOne(cu,d)});ef+=l.save;ow=Math.max(0,ow-l.fees);out.push({d:d,bc:bc,ex:ex,l:l,ef:ef,g:ow});d=addDays(d,10)}}finally{S.cl=real}
+  sim.forEach(function(cu){if(l[cu.k]>0)advanceOne(cu,d)});ef+=l.save;ow=Math.max(0,ow-l.fees);if(S.rec&&S.rec.left>0)S.rec.left=Math.max(0,S.rec.left-S.rec.per);out.push({d:d,bc:bc,ex:ex,l:l,ef:ef,g:ow});d=addDays(d,10)}}finally{S.cl=real;S.rec=realRec}
  return out}
 function setFxp(d,v){if(!S.fx)S.fx={};if(+v)S.fx[d]=+v;else delete S.fx[d];save();render(true)}
 function fcyUI(){var rows=forecast(4);
@@ -828,7 +833,7 @@ function ledger(){var a=[];
  S.inc.forEach(function(p,i){a.push({d:p.d,t:p.k=="loan"?"loan":p.k=="extra"?"extra":"in",k:p.s,a:p.a,n:p.n,cy:p.cl||0,ref:["i",i]})});
  S.exp.forEach(function(e,i){var env=isEnv(e.c),pl=isP(e),t;
   if(env&&pl)t="alloc";else if(env)t="spend";else if(e.c=="save")t=e.a<0?"unsave":"save";else if(e.c=="invest")t="invest";else if(e.c=="fees"||e.c=="gt")t="goal";else t="paid";
-  a.push({d:e.d,t:t,k:e.c=="gt"?"fees":e.c,a:e.a,n:e.n,cy:e.cl||0,ref:["e",i]})});
+  a.push({d:e.d,t:t,k:e.c=="gt"?"fees":e.c,a:e.a,n:e.n,cy:e.cl||0,kd:e.kd,ref:["e",i]})});
  return a.map(function(x,i){x.o=i;return x}).sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:x.o-y.o})}
 function lens(){var v=$("rr").value||"cur",L=ledger(),td0=td(),pl=null,lb="";
  if(v=="cur"){L=L.filter(function(x){return !x.cy});pl=S.phase=="none"?null:S.plan.l;lb="Current cycle"}
@@ -1251,7 +1256,7 @@ function roadmapUI(){var sc=scorecard(),st=RM,now=-1;st.forEach(function(x,i){if
  $("rdmb").innerHTML="<div class='pg'><div class='big mono'>"+(sc.score==null?"—":sc.score)+"<span class='mu' style='font-size:14px'>/100</span></div><div><div style='font-weight:700'>"+(sc.score==null?"Plan progress":sc.score>=75?"Ahead of plan":sc.score>=50?"On track":"Behind plan")+"</div><div class='mu'>How your real habits compare with your plan</div></div></div>"
  +sc.parts.map(function(p){return "<div class='rk'><div class='rh'><span>"+p.n+"</span><span class='mono'>"+(p.v==null?"—":p.v+"%")+"</span></div><div class='bar'><i style='width:"+(p.v||0)+"%'></i></div><div class='mu'>"+p.fb+"</div></div>"}).join("")
  +"<div class='kl' style='margin:14px 0 4px'>Roadmap</div>"+st.map(function(x,i){return "<div class='stp'><div class='dot "+(x.done?"done":i==now?"now":"")+"'>"+(x.done?"✓":(i+1))+"</div><div style='flex:1'><b>"+x.n+"</b><div class='bar'><i style='width:"+x.p+"%'></i></div><div class='mu'>"+x.note+(x.eta&&!x.done?" Estimated: "+x.eta+".":"")+"</div></div></div>"}).join("")+"<div class='mu' style='margin-top:8px'>"+PROJ+"</div>"}
-function persona(){var dm=dayMap(),t=td(),lg=0,i;for(i=0;i<14;i++){var d=addDays(t,-i);if(dm.sp[d]||dm.inc[d])lg++}
+function persona(){var dm=dayMapC(),t=td(),lg=0,i;for(i=0;i<14;i++){var d=addDays(t,-i);if(dm.sp[d]||dm.inc[d])lg++}
  var bm=bandMults(),sp=envSp(),dd={};sp.forEach(function(e){dd[e.d]=1});var nd=Object.keys(dd).length,pts=nd+5*S.inc.length+10*S.hist.length,f3=0,tot=0;
  S.hist.forEach(function(h){sp.forEach(function(e){if(e.cl==h.n){tot+=e.a;if(e.d<=addDays(h.s,2))f3+=e.a}})});var fl=tot>0?f3/tot:0;
  var hv=S.hist.filter(function(h){return h.inc>0}),rate=hv.length?sm(hv.map(function(h){return{a:h.sv/h.inc}}))/hv.length:null,cap=comf().cap,srcs={};S.inc.forEach(function(p){if(isPay(p))srcs[p.s]=1});
@@ -1272,7 +1277,7 @@ function profileUI(){var p=persona();$("prf").innerHTML="<div style='font-size:2
 function learnUI(){var r=S.lr||{};$("lrnc").innerHTML=LESSONS.map(function(l){return "<details style='padding:8px 0;border-bottom:1px solid var(--ln)'><summary style='cursor:pointer;font-weight:650'>"+(r[l.id]?"✓ ":"")+l.t+"</summary><div class='mu' style='margin-top:6px'>"+l.b+"</div></details>"}).join("")}
 function mtab(k){MT=k;tabsUI()}
 function tabsUI(){var t=td(),ym=t.slice(0,7),ub=S.bi.filter(function(b){return billPaid(b,ym)<b.a-.5}).length,sp=S.inc.filter(function(x){return x.k&&x.k!="pay"&&(x.rem||0)>.5}).length,od=S.db.filter(function(d){return d.owe>d.paid}).length,og=S.goals.filter(function(g){return g.t>g.s}).length,
- T=[["b","Bills",ub,"bhc"],["s","Spare cash",sp,"spr"],["d","Debts",od,"dbc"],["g","Goals",og,"gcard"],["i","Idle",0,"idl"],["a","Afford it?",0,"afc"]];
+ T=[["b","Bills",ub,"bhc"],["s","Spare cash",sp,"spr"],["d","Debts",od,"dbc"],["g","Goals",og,"gcard"],["i","Idle",0,"idl"],["a","Afford it?",0,"afc"],["w","Wallet check",0,"wal"]];
  if(!MT||!T.some(function(x){return x[0]==MT}))MT=ub?"b":sp?"s":od?"d":"g";
  $("mtabs").innerHTML=T.map(function(x){return "<button class='"+(MT==x[0]?"on":"")+"' onclick=\"mtab('"+x[0]+"')\">"+x[1]+(x[2]?"<i>"+x[2]+"</i>":"")+"</button>"}).join("");
  T.forEach(function(x){var e=$(x[3]);if(e)e.classList.toggle("on",MT==x[0])});
@@ -1305,7 +1310,7 @@ function sesUI(){var a=snapLoad(),n=a.length,el=$("sesb");el.innerHTML="<div cla
 function cmpSnap(i){var x=snapLoad()[i];if(!x)return;$("cmpo").textContent="Compared with now, that moment differs by: "+describe(JSON.parse(x.j),S)+"."}
 function restoreSnap(i){var x=snapLoad()[i];if(!x||!confirm("Restore your data to "+new Date(x.t).toLocaleString()+"? Your current state stays in history, so you can undo this."))return;save();try{localStorage.setItem("mt2",x.j)}catch(e){}location.reload()}
 function exportSnaps(){try{var bl=new Blob([JSON.stringify(snapLoad())],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="money-os-session-history-"+td()+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast("Session history exported")}catch(e){toast("Export blocked by this browser")}}
-function typDay(){var m=dayMap().sp,v=Object.keys(m).map(function(k){return m[k]}).filter(function(x){return x>0});return v.length>=3?med(v):null}
+function typDay(){var m=dayMapC().sp,v=Object.keys(m).map(function(k){return m[k]}).filter(function(x){return x>0});return v.length>=3?med(v):null}
 function evalPlan(L,ex){var ess=(L.food||0)+(L.daily||0)+(L.fun||0)+(L.buffer||0),pd=ess/10,typ=typDay(),tot=sm(C.map(function(c){return{a:L[c[0]]||0}})),un=ex-tot,fr=forecast(2),ef=efund(),after30=ef+(L.save||0)+(fr[0]?fr[0].l.save:0)+(fr[1]?fr[1].l.save:0),months=S.bills?(ef+(L.save||0))/S.bills:0,fl=[];
  if(typ&&pd<typ*0.8)fl.push("Daily money is about "+f(pd)+" a day, below your usual "+f(typ)+". That may be unrealistic.");
  if(ex&&(L.save||0)/ex>intCap()+0.08)fl.push("Savings is above your comfort level. Plans that feel tight tend to break.");
@@ -1381,8 +1386,8 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0){window.ad
 function planUndoPoint(){S.plan.undo={l:JSON.parse(JSON.stringify(S.plan.l)),exp:S.plan.exp,t:Date.now()}}
 function planUndo(){var u=S.plan.undo;if(!u)return;S.plan.l=u.l;S.plan.exp=u.exp;S.plan.undo=null;S.plan.man=1;S.fitNote="";save();render(false);toast("Your previous plan is back")}
 fitPlan=(function(o){return function(){planUndoPoint();o();toast("Plan adjusted",{al:"Undo",fn:"planUndo()"})}})(fitPlan);
-smartPlan=(function(o){return function(){var b=JSON.stringify(S.plan.l);planUndoPoint();o();if(JSON.stringify(S.plan.l)!==b){S.plan.man=0;save();toast("Smart plan applied",{al:"Undo",fn:"planUndo()"})}}})(smartPlan);
-applySug=(function(o){return function(m){var b=JSON.stringify(S.plan.l);planUndoPoint();o(m);if(JSON.stringify(S.plan.l)!==b){S.plan.man=m=="blend"?1:0;save();toast(m=="blend"?"Blended plan applied":"Suggested plan applied",{al:"Undo",fn:"planUndo()"})}}})(applySug);
+smartPlan=(function(o){return function(){var b=JSON.stringify(S.plan.l);planUndoPoint();o();if(JSON.stringify(S.plan.l)!==b){S.plan.man=0;if(S.rec&&S.rec.left>0)S.rec.applied=S.plan.start;save();toast("Smart plan applied",{al:"Undo",fn:"planUndo()"})}}})(smartPlan);
+applySug=(function(o){return function(m){var b=JSON.stringify(S.plan.l);planUndoPoint();o(m);if(JSON.stringify(S.plan.l)!==b){S.plan.man=m=="blend"?1:0;if(S.rec&&S.rec.left>0)S.rec.applied=S.plan.start;save();toast(m=="blend"?"Blended plan applied":"Suggested plan applied",{al:"Undo",fn:"planUndo()"})}}})(applySug);
 tweak=(function(o){return function(a,b,n){var before=JSON.stringify(S.plan.l);planUndoPoint();o(a,b,n);if(JSON.stringify(S.plan.l)!==before){S.plan.man=1;save();toast("Plan tweaked",{al:"Undo",fn:"planUndo()"})}}})(tweak);
 function moreUI(){if(!$("mpv"))return;var m=pvMode(),th=S.th||"auto";$("mpv").innerHTML=[["Off",0],["Balances",1],["All amounts",2]].map(function(x){return "<button class='"+(m==x[1]?"on":"")+"' onclick='setPv("+x[1]+")'>"+x[0]+"</button>"}).join("");$("mth").innerHTML=[["Auto","auto"],["Light","light"],["Dark","dark"]].map(function(x){return "<button class='"+(th==x[1]?"on":"")+"' onclick=\"setTh('"+x[1]+"')\">"+x[0]+"</button>"}).join("");
  if(document.activeElement!==$("mnm"))$("mnm").value=S.name||"";if(document.activeElement!==$("mcu"))$("mcu").value=S.cur||"KES";
@@ -1412,12 +1417,13 @@ function wizGrab(){var d=WZ.d,g=function(i){var e=$(i);return e?e.value:null};if
 function wizBack(){wizGrab();WZ.n=Math.max(0,WZ.n-1);wizStep()}
 function wizNext(){wizGrab();if(WZ.n<2){WZ.n++;wizStep();return}var d=WZ.d;S.name=(d.name||"").trim();S.cur=((d.cur||"KES").trim()||"KES").toUpperCase().slice(0,5);S.bills=+d.bills||0;S.e0=+d.e0||0;S.plan.exp=+d.exp||0;S.plan.start=d.date||addDays(td(),1);S.phase="upcoming";
  if(S.plan.exp>0){S.plan.l=nextLines(S.plan.exp,S.plan.start);S.plan.man=0;S.plan.rv=0}S.setup=1;rebuildC();save();$("wiz").classList.remove("on");render(false);go("home");toast("You are set. I drafted your first plan.",null,6000)}
-var KW={food:["fish","lunch","dinner","breakfast","chapati","ugali","rice","meat","milk","bread","tea","snack","groceries","vegetables","fruit","matatu","bus","boda","uber","transport","fare","fuel","eggs","sugar","flour"],daily:["airtime","data","soap","laundry","haircut","tailor","toiletries","phone","charcoal","gas","tissue"],bills:["rent","electricity","power","water","wifi","internet","kplc"],fun:["movie","drinks","beer","game","outing","gift","coffee"]};
+var KW={food:["water","bottle","juice","fish","lunch","dinner","breakfast","chapati","ugali","rice","meat","milk","bread","tea","snack","groceries","vegetables","fruit","matatu","bus","boda","uber","transport","fare","fuel","eggs","sugar","flour"],daily:["airtime","data","soap","laundry","haircut","tailor","toiletries","phone","charcoal","gas","tissue"],bills:["rent","electricity","power","water","wifi","internet","kplc"],fun:["movie","drinks","beer","game","outing","gift","coffee"]};
 function qkCat(w){var k=w.toLowerCase().trim();if(S.mp[k])return S.mp[k].c;var ps=k.split(/\s+/);for(var c in KW){if(ps.some(function(p){return KW[c].indexOf(p)>-1}))return c}return "daily"}
 function qkParse(t){t=(t||"").trim();if(!t)return null;var m=t.match(/(\d[\d,]*\.?\d*)/);if(!m)return{err:"Add an amount, for example: fish 350"};var a=+m[1].replace(/,/g,""),rest=t.replace(m[0],"").replace(/^\s*\+/,"").replace(/\s+/g," ").trim(),inc=/^\s*\+/.test(t)||/^(got|received|income|refund|salary)\b/i.test(rest);if(!(a>0))return{err:"Amount must be above zero"};
  if(inc)return{t:"i",a:a,n:rest.replace(/^(got|received|income)\s*/i,"")};return{t:"e",a:a,n:rest||"Spending",c:qkCat(rest||"item")}}
 function qkPrev(){var p=qkParse($("qk").value),el=$("qkp");if(!p){el.textContent="";return}if(p.err){el.textContent=p.err;return}el.innerHTML=p.t=="i"?"Press Enter to log <b>"+f(p.a)+"</b> as income"+(p.n?" ("+esc(p.n)+")":"")+".":"Press Enter to log <b>"+f(p.a)+"</b> · "+esc(p.n)+" → <b>"+cnameH(p.c)+"</b>"}
 function qkGo(){var p=qkParse($("qk").value);if(!p||p.err){qkPrev();return}
+ if(p.t=="e"&&p.a>=bigTh()){rcpOpen([{n:p.n,a:p.a,k:guessKind(p.n)}]);$("qk").value="";$("qkp").innerHTML="";return}
  if(p.t=="i"){setT("i");$("sel").value=S.src[0];$("a").value=p.a;$("n").value=p.n;$("d").value=td();manualKind=false;autoKind();saveEntry()}
  else{S.exp.push({d:td(),c:p.c,a:p.a,n:p.n});S.mp[p.n.toLowerCase()]={c:p.c,a:p.a};save();render();react(p)}
  $("qk").value="";if(p.t=="e")$("qkp").innerHTML=$("qkp").innerHTML;else $("qkp").innerHTML=""}
@@ -1437,7 +1443,7 @@ function flowUI(){var el=$("flwb");if(!el)return;var t=td(),ph=S.phase,a2=ph=="a
  else if(!quizDone){txt="Nice work today. One quick question grows your money tree.";cta=["Daily challenge","jump('chl')"]}
  else{txt="You are all caught up today. I keep watching and will nudge you if anything changes.";cta=null}
  el.innerHTML="<div class='fh2'><span class='kl'>Today's path</span><span class='kl'>"+(cur<0?"All done":"Step "+(cur+1)+" of 5")+"</span></div><div class='stepr'>"+S5.map(function(x,i){return "<span class='"+(x[1]?"done":i==cur?"now":"")+"'>"+(x[1]?"✓ ":"")+x[0]+"</span>"}).join("")+"</div><div class='mu'>"+txt+"</div>"+(cta?"<div class='row'><button onclick=\""+cta[1]+"\">"+cta[0]+" →</button></div>":"")}
-function notice(){var o=[],m=dayMap(),sp=envSp(),dk=Object.keys(m.sp);
+function notice(){var o=[],m=dayMapC(),sp=envSp(),dk=Object.keys(m.sp);
  if(dk.length>=10){var sw=[0,0,0,0,0,0,0],cw=[0,0,0,0,0,0,0],DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];dk.forEach(function(d){var w=new Date(d+"T00:00:00").getDay();sw[w]+=m.sp[d];cw[w]++});var av=sw.map(function(v,i){return cw[i]?v/cw[i]:0}),hi=av.indexOf(Math.max.apply(null,av)),ta=sm(dk.map(function(d){return{a:m.sp[d]}}))/dk.length;if(av[hi]>ta*1.25)o.push({t:"I noticed you spend most on "+DN[hi]+"s",b:"About "+f(av[hi])+" on average, versus "+f(ta)+" on a typical day. Plan for it or set a small cap.",al:"See pattern",fn:"jumpRep('wk')"})}
  var cnt={};sp.forEach(function(e){if(e.n){var k=e.n.toLowerCase();cnt[k]=cnt[k]||{n:e.n,c:0,t:0};cnt[k].c++;cnt[k].t+=e.a}});var top=Object.keys(cnt).map(function(k){return cnt[k]}).sort(function(a,b){return b.t-a.t})[0];
  if(top&&top.c>=3)o.push({t:"I noticed you buy "+esc(top.n)+" often",b:top.c+" times so far, "+f(top.t)+" in total (about "+f(top.t/top.c)+" each). Planning it or buying in bulk could save money.",al:"Plan it",fn:"go('plan')"});
@@ -1447,6 +1453,66 @@ function notice(){var o=[],m=dayMap(),sp=envSp(),dk=Object.keys(m.sp);
 leads=(function(o){return function(){var L=o();notice().slice(0,2).forEach(function(n){L.push({p:47,tone:"idea",tag:"NOTICED",ic:"👀",t:n.t,b:n.b,al:n.al,fn:n.fn})});L.sort(function(a,b){return b.p-a.p});return L}})(leads);
 homeUI=(function(o){return function(){o();flowUI();moreUI();if(!S.setup&&!WZSHOWN){WZSHOWN=1;wizOpen()}}})(homeUI);
 $("tick").addEventListener("mouseenter",function(){TKP=1});$("tick").addEventListener("mouseleave",function(){TKP=0});
+function spentCore(k){return sm(cyE().filter(function(e){return e.c==k&&!isP(e)&&e.kd!="oneoff"}))}
+function dayMapC(){var sp={},inc={},sv={};ledger().forEach(function(x){if((x.t=="spend"||x.t=="paid")&&x.kd!="oneoff")sp[x.d]=(sp[x.d]||0)+x.a;if(isInc(x))inc[x.d]=(inc[x.d]||0)+x.a;if(x.t=="save"||x.t=="unsave")sv[x.d]=(sv[x.d]||0)+x.a});return{sp:sp,inc:inc,sv:sv}}
+function overdrawn(){return ENV.map(function(k){return{k:k,v:funded(k)-spent(k)}}).filter(function(x){return x.v<-0.5})}
+function bigTh(){var f2=fundT();return f2>0?Math.max(1500,0.5*f2):3000}
+function guessKind(n){return /shirt|shoe|trouser|sock|suit|dress|gift|ticket|phone|laptop|repair|wear|cloth|jacket|\btie\b|belt|bag|watch|gown|\bcap\b|fees|deposit|furniture|device|graduation/i.test(n||"")?"oneoff":"ess"}
+function sheetOpen(h){$("wizb").innerHTML=h;$("wiz").classList.add("on")}
+function sheetClose(){$("wiz").classList.remove("on")}
+var RC=null,REC={n:2,rid:""};
+function rcpOpen(pre){RC={items:(pre&&pre.length)?pre:[{n:"",a:"",k:"ess"},{n:"",a:"",k:"ess"},{n:"",a:"",k:"ess"}],fund:"auto",d:td(),big:!!(pre&&pre.length)};rcpDraw()}
+function rcpGrab(){if(!RC)return;RC.items=RC.items.map(function(x,i){var n=$("rin"+i),a=$("ria"+i),k=$("rik"+i);return{n:n?n.value:x.n,a:a?a.value:x.a,k:k?k.value:x.k}});if($("rfd"))RC.fund=$("rfd").value;if($("rdt"))RC.d=$("rdt").value||td()}
+function rcpAdd(){rcpGrab();RC.items.push({n:"",a:"",k:"ess"});rcpDraw()}
+function rcpKind(i){var n=$("rin"+i),k=$("rik"+i);if(n&&k&&k.value=="ess"&&guessKind(n.value)=="oneoff"){k.value="oneoff"}rcpSum()}
+function rcpSum(){rcpGrab();var t=sm(RC.items.map(function(x){return{a:+x.a||0}})),one=sm(RC.items.filter(function(x){return x.k=="oneoff"}).map(function(x){return{a:+x.a||0}})),lf=sm(ENV.map(function(k){return{a:Math.max(0,funded(k)-spent(k))}})),e=$("rcs");if(e)e.innerHTML="Total <b>"+f(t)+"</b> · one-off <b>"+f(one)+"</b> · leftovers available <b>"+f(lf)+"</b>"+(t>lf?" <span class='neg'>(over by "+f(t-lf)+": it will overdraw)</span>":"")}
+function rcpDraw(){var h="<h3>Log a bigger purchase 🧾</h3><div class='mu'>"+(RC.big?"That looks like a big one. ":"")+"Split it into items so essentials and one-offs are tracked separately. I use this to plan your recovery.</div>";
+ RC.items.forEach(function(x,i){h+="<div class='row'><input id='rin"+i+"' placeholder='Item (shirt, fare, water...)' value=\""+esc(x.n)+"\" onchange='rcpKind("+i+")'><input id='ria"+i+"' type='number' inputmode='decimal' placeholder='Amount' style='flex:0 1 100px' value=\""+esc(x.a)+"\" oninput='rcpSum()'><select id='rik"+i+"' style='flex:0 1 112px' onchange='rcpSum()'><option value='ess'"+(x.k=="ess"?" selected":"")+">Essential</option><option value='oneoff'"+(x.k=="oneoff"?" selected":"")+">One-off</option></select></div>"});
+ h+="<div class='row'><button class='g sm' onclick='rcpAdd()'>+ Add item</button></div><div class='row'><select id='rfd'><option value='auto'"+(RC.fund=="auto"?" selected":"")+">Pay from my leftovers (recommended)</option>"+ENV.map(function(k){return "<option value='"+k+"'"+(RC.fund==k?" selected":"")+">Pay from "+cnameH(k)+"</option>"}).join("")+"</select><input id='rdt' type='date' value='"+RC.d+"' style='flex:0 1 150px'></div><div class='mu' id='rcs' style='margin-top:8px'></div><div class='hint'>Essential means food, water, transport and daily needs. One-off means clothes, gifts, events and other things outside your usual routine.</div><div class='row' style='margin-top:12px'><button class='g' onclick='sheetClose()'>Cancel</button><button style='flex:1' onclick='rcpSave()'>Save purchase</button></div>";
+ sheetOpen(h);rcpSum()}
+function rcpSave(){rcpGrab();var items=RC.items.filter(function(x){return (+x.a||0)>0}).map(function(x){return{n:(x.n||"").trim()||"Item",a:+x.a,k:x.k}});if(!items.length){toast("Add at least one item with an amount");return}
+ var rid=uid(),pieces=[],L={};ENV.forEach(function(k){L[k]=Math.max(0,funded(k)-spent(k))});
+ items.forEach(function(it){var rem=it.a;if(RC.fund!="auto"){pieces.push({c:RC.fund,a:rem,it:it});return}
+  while(rem>0.5){var best=null;ENV.forEach(function(k){if(L[k]>0.5&&(!best||L[k]>L[best]))best=k});if(!best){pieces.push({c:"food",a:rem,it:it});break}var t=Math.min(rem,L[best]);pieces.push({c:best,a:t,it:it});L[best]-=t;rem-=t}});
+ pieces.forEach(function(p){S.exp.push({d:RC.d,c:p.c,a:Math.round(p.a),n:p.it.n,tg:p.it.k=="oneoff"?"One-off":"Essential",kd:p.it.k,rc:rid})});
+ var total=sm(items),one=sm(items.filter(function(x){return x.k=="oneoff"}));if(!S.rcp)S.rcp=[];S.rcp.push({id:rid,d:RC.d,total:total,one:one,items:items,fund:RC.fund,res:0});
+ items.forEach(function(it){if(it.k!="oneoff")S.mp[it.n.toLowerCase()]={c:qkCat(it.n),a:it.a}});save();sheetClose();render();rcpAfter(rid)}
+function rcpAfter(rid){var r=(S.rcp||[]).filter(function(x){return x.id==rid})[0];if(!r)return;var od=overdrawn(),odT=sm(od.map(function(x){return{a:-x.v}})),td7=typDay(),wk=td7?r.total/(td7*7):0;
+ var h="<h3>Purchase logged ✅</h3><div class='mu'>"+f(r.total)+" in total: "+f(r.total-r.one)+" essentials and "+f(r.one)+" one-off."+(wk>=1.5?" That is about "+wk.toFixed(1)+" times your usual week of spending.":"")+"</div>";
+ h+=odT>0?"<div class='neg' style='margin-top:8px;font-weight:700'>Your daily money is overdrawn by "+f(odT)+" ("+od.map(function(x){return cnameH(x.k)}).join(", ")+").</div>":"<div class='pos' style='margin-top:8px;font-weight:700'>It fit inside your leftovers. Nothing is overdrawn.</div>";
+ h+="<div class='hint'>Next: check your wallet against M-Pesa, and let me plan how to replace what the one-off items used.</div><div class='row'>"+(r.one>0?"<button onclick=\"recOpen('"+rid+"')\">Plan recovery</button>":"")+"<button class='g' onclick=\"sheetClose();mtab('w');jump('mim')\">Check wallet</button><button class='g' onclick='sheetClose()'>Done</button></div>";sheetOpen(h)}
+function recPick(n){REC.n=n;recDraw()}
+function recOpen(rid){REC={n:2,rid:rid};recDraw()}
+function recDraw(){var r=(S.rcp||[]).filter(function(x){return x.id==REC.rid})[0];if(!r)return;var R=r.one,per=Math.ceil(R/REC.n/10)*10,to=($("rto")&&$("rto").value)||"food";
+ sheetOpen("<h3>Recovery plan 🔁</h3><div class='mu'>The one-off items used <b>"+f(R)+"</b> from your leftovers. Choose how fast to replace it.</div><div class='tabs' style='margin:10px 0'>"+[1,2,3].map(function(n){return "<button class='"+(REC.n==n?"on":"")+"' onclick='recPick("+n+")'>"+(n==1?"Next pay":"Over "+n+" pays")+"</button>"}).join("")+"</div><label class='mu'>Replace it in<select id='rto' onchange='recDraw()'><option value='food'"+(to=="food"?" selected":"")+">Food &amp; transport</option><option value='daily'"+(to=="daily"?" selected":"")+">Daily needs</option></select></label><div class='mu' style='margin-top:8px'>About <b>"+f(per)+"</b> per pay goes to "+cnameH(to)+". I take it from Buffer first, then Fun, then Invest and Savings, so your essentials are never cut.</div><div class='hint'>Your plan stays yours: I add it to the suggestion and to your upcoming plan, and every change has an Undo.</div><div class='row' style='margin-top:12px'><button class='g' onclick='recSkip()'>Skip recovery</button><button style='flex:1' onclick=\"recSet('"+REC.rid+"',"+REC.n+",'"+to+"')\">Start recovery</button></div>")}
+function recSkip(){var r=(S.rcp||[]).filter(function(x){return x.id==REC.rid})[0];if(r)r.res=1;save();sheetClose();render(true);toast("Recovery skipped. Your leftovers stay lower for now.")}
+function recSet(rid,n,to){var r=(S.rcp||[]).filter(function(x){return x.id==rid})[0];if(!r)return;S.rec={id:rid,amt:r.one,left:r.one,per:Math.ceil(r.one/n/10)*10,to:to,n:n,applied:""};r.res=1;save();sheetClose();if(S.phase=="upcoming"&&!hasPlanned()){recApply()}else{render(true);toast("Recovery started. I will include it when you plan your next pay.",null,7000)}}
+function recApply(){if(!S.rec||S.rec.left<=0.5)return;if(S.phase=="none"){toast("I will include it when you plan your next pay");return}if(hasPlanned()){toast("Undo the set-aside on Home first, then apply");return}planUndoPoint();var top=Math.min(S.rec.per,S.rec.left),got=0,l=S.plan.l;["buffer","fun","invest","save"].forEach(function(k){var t=Math.min(Math.max(0,l[k]||0),top-got);if(t>0){l[k]-=t;got+=t}});l[S.rec.to]=(l[S.rec.to]||0)+got;S.rec.applied=S.plan.start;save();render(false);toast("Added "+nf(got)+" to "+cname(S.rec.to)+" in your plan",{al:"Undo",fn:"planUndo()"})}
+function recAdvance(){if(S.rec&&S.rec.left>0&&S.rec.applied==S.plan.start){S.rec.left=Math.max(0,S.rec.left-S.rec.per);if(S.rec.left<=0.5)S.rec=null}}
+function recStop(){S.rec=null;save();render(true);toast("Recovery stopped")}
+function rcvGo(){var r=(S.rcp||[]).filter(function(x){return x.one>0&&!x.res}).slice(-1)[0];if(r)recOpen(r.id);else jump("rcv")}
+function rcvUI(){var c=$("rcv"),el=$("rcvb");if(!c)return;var un=(S.rcp||[]).filter(function(r){return r.one>0&&!r.res});if(!S.rec&&!un.length){c.style.display="none";return}c.style.display="";var h="";
+ un.forEach(function(r){h+="<div class='mu'>On "+fd(r.d)+" your one-off items used <b>"+f(r.one)+"</b> of your leftovers. Plan how to replace it.</div><div class='row'><button onclick=\"recOpen('"+r.id+"')\">Plan recovery</button></div>"});
+ if(S.rec){var done=S.rec.amt-S.rec.left,p=S.rec.amt?Math.round(done/S.rec.amt*100):0;h+="<div class='fh2'><span class='kl'>Recovering "+cnameH(S.rec.to)+"</span><span class='kl'>"+p+"%</span></div><div class='bar'><i style='width:"+p+"%'></i></div><div class='mu'>"+f(done)+" of "+f(S.rec.amt)+" replaced · about "+f(S.rec.per)+" per pay · "+(S.rec.applied==S.plan.start?"included in your current plan":"waiting for your next plan")+".</div><div class='row'>"+(S.rec.applied==S.plan.start||S.phase=="none"?"":"<button class='sm' onclick='recApply()'>Add to my plan now</button>")+"<button class='g sm' onclick='recStop()'>Stop recovery</button></div>"}
+ el.innerHTML=h}
+function rclUI(){var el=$("rclb");if(!el)return;var R=(S.rcp||[]).slice().reverse();el.innerHTML="<div class='hint'>Bigger purchases you split into items, and how their recovery is going.</div>"+(R.map(function(r){return "<div class='li' style='flex-direction:column;align-items:stretch'><div style='display:flex;justify-content:space-between;gap:8px'><span><b>"+fd(r.d)+"</b> <span class='mu'>"+r.items.map(function(x){return esc(x.n)}).join(", ")+"</span></span><b>"+f(r.total)+"</b></div><div class='mu'>"+f(r.total-r.one)+" essentials · "+f(r.one)+" one-off"+(r.one>0?(r.res?(S.rec&&S.rec.id==r.id?" · recovering ("+f(S.rec.left)+" left)":" · recovery planned or done"):" · <a href='#' onclick=\"recOpen('"+r.id+"');return false\">plan recovery</a>"):"")+"</div></div>"}).join("")||"<div class='mu'>No split purchases yet. Use Split a bigger purchase on Home.</div>")}
+function walExpected(){var sc=S.wsc||"env";return sm(ENV.map(function(k){return{a:funded(k)-spent(k)}}))+spareTot()+(sc=="all"?efund()+(S.ic||0):0)}
+function setWsc(){S.wsc=$("wsc").value;save();render(true)}
+function walUI(){if(!$("wsc"))return;$("wsc").value=S.wsc||"env";$("wbl").innerHTML=S.wal?"Last check: "+fd(S.wal.d)+" · "+f(S.wal.b):"You have not checked your wallet yet."}
+function walCheck(){var raw=$("wbv").value;if(raw===""||isNaN(+raw)){$("wbo").innerHTML="<span class='mu'>Enter your balance.</span>";return}var a=+raw,ex=walExpected(),gap=Math.round(a-ex);S.wal={b:a,d:td()};save();
+ var h="<div class='mu'>Your records say you should have <b>"+f(ex)+"</b>. You have <b>"+f(a)+"</b>.</div>";
+ if(Math.abs(gap)<=5)h+="<div class='pos' style='font-weight:700;margin-top:6px'>✅ Your wallet matches your records.</div>";
+ else if(gap<0)h+="<div class='neg' style='font-weight:700;margin-top:6px'>You have "+f(-gap)+" less than your records.</div><div class='hint'>Something was spent but not logged. Log it so your plan and forecasts stay true.</div><div class='row'><input id='wgn' placeholder='What was it?' value='Unlogged spending'><select id='wge'>"+ENV.map(function(k){return "<option value='"+k+"'>"+cnameH(k)+"</option>"}).join("")+"</select><button class='sm' onclick='walFix("+(-gap)+")'>Log "+nf(-gap)+"</button></div>";
+ else h+="<div class='am' style='font-weight:700;margin-top:6px'>You have "+f(gap)+" more than your records.</div><div class='hint'>Maybe unlogged income, a refund, or change from a purchase.</div><div class='row'><button class='sm' onclick='walExtra("+gap+")'>Log "+nf(gap)+" as extra income</button></div>";
+ $("wbo").innerHTML=h;walUI()}
+function walFix(a){var env=$("wge").value,n=$("wgn").value.trim()||"Unlogged spending";S.exp.push({d:td(),c:env,a:a,n:n,tg:"Unlogged",wc:1});save();render();toast("Logged "+nf(a)+" from "+cname(env))}
+function walExtra(a){S.inc.push({d:td(),a:a,s:S.src[0],n:"Wallet check surplus",k:"extra",id:uid(),rem:a});save();render();toast("Logged as extra income. Allocate it from Spare cash.")}
+leads=(function(o){return function(){var L=o();overdrawn().forEach(function(x){L.push({p:89,tone:"risk",ic:"🕳️",t:cnameH(x.k)+" is overdrawn by "+f(-x.v),b:"You spent more than was set aside. Plan a recovery or cover it.",al:"Plan recovery",fn:"rcvGo()"})});
+ (S.rcp||[]).forEach(function(r){if(r.one>0&&!r.res)L.push({p:86,tone:"warn",ic:"🧾",t:"Replace the "+f(r.one)+" your one-off items used",b:"Choose how fast to rebuild your food and daily money.",al:"Plan recovery",fn:"recOpen('"+r.id+"')"})});
+ if(S.rec&&S.rec.left>0.5)L.push({p:60,tone:"idea",ic:"🔁",t:"Recovery in progress: "+f(S.rec.left)+" left",b:"About "+f(S.rec.per)+" per pay goes to "+cnameH(S.rec.to)+" until it is replaced.",al:"See plan",fn:"jump('rcv')"});
+ if(!S.wal||dif(td(),S.wal.d)>=7)L.push({p:41,tone:"idea",ic:"📱",t:"Check your wallet against M-Pesa",b:S.wal?"Last checked "+dif(td(),S.wal.d)+" days ago. A quick check catches unlogged spending.":"Type your real balance and I will compare it with your records.",al:"Check now",fn:"mtab('w');jump('mim')"});
+ L.sort(function(a,b){return b.p-a.p});return L}})(leads);
+homeUI=(function(o){return function(){o();rcvUI();rclUI();walUI()}})(homeUI);
 function exp(){var q=function(s){return '"'+String(s||"").replace(/"/g,'""')+'"'},r=["type,date,category,amount_kes,note"];
  S.inc.forEach(function(p){r.push(["income",p.d,q(p.s),p.a,q(p.n)].join())});S.exp.forEach(function(e){r.push([isP(e)?"set_aside":"spend",e.d,e.c,e.a,q(e.n)].join())});
  S.inv.forEach(function(i){i.costs.forEach(function(c){r.push(["invest_cost",c.d,q(i.n),c.a,q(i.cat)].join())});i.ret.forEach(function(x){r.push(["invest_return",x.d,q(i.n),x.a,q(x.n)].join())});r.push(["invest_value",td(),q(i.n),i.cur||0,q(i.st+" "+(i.lesson||""))].join())});
