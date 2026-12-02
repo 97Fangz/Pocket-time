@@ -242,7 +242,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 @media (max-width:1079px){nav button{font-size:10px}}
 .wbox{max-height:90vh;overflow:auto}
 /* ===== END v9 ===== */
-</style></head><body>
+</style><style>.mb{height:10px;border-radius:6px;background:rgba(128,140,160,.22);overflow:hidden;margin:6px 0 2px}.mb i{display:block;height:100%;border-radius:6px;transition:width .5s}.mpl{display:inline-block;padding:6px 11px;border-radius:18px;border:1px solid var(--ln,#2a3342);margin:3px 4px 3px 0;font-size:13px;cursor:pointer}.mpl.on{background:linear-gradient(135deg,#5b8def,#22c58b);color:#fff;border-color:transparent}</style></head><body>
 
 <section class="scr" id="s-home"><div class="top"><div class="hi kl" id="gr"></div><div class="wp kl" data-bal="1">Savings <b class="mono" id="wsv"></b></div><button class="g sm" onclick="prefill()">+ Log income</button><button class="sm" onclick="jump('spd')">+ Add spending</button><button class="ic" id="pvb" onclick="privacy()" title="Privacy"></button><button class="ic" id="thb" onclick="theme()" title="Theme">◐</button></div><h1 id="hh">Welcome back</h1><div class="sub" id="cy"></div>
 <div id="bn"></div>
@@ -260,7 +260,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <div class="row" id="chips"></div><div class="mu" id="qm" style="margin-top:6px"></div><div id="tdl"></div><div id="rcp" class="mu" style="margin-top:6px"></div></div></div><div class="stack"><div class="card" id="hc"><h2>How am I doing?</h2><div class="hl"><div id="ring"></div><div><div class="v" id="vd"></div><ul id="why" class="mu"></ul></div></div></div>
 <div class="row" id="abr" style="margin:6px 0 4px"><button class="big g" id="ab" onclick="allocate()">Set aside this pay's plan</button></div>
 <div class="mu" id="am" style="margin:0 0 12px"></div>
-<div class="card" id="aud" style="display:none"></div><div class="card" id="chk"></div></div></div>
+<div class="card" id="mc"></div><div class="card" id="aud" style="display:none"></div><div class="card" id="chk"></div></div></div>
 <div class="dash drisk"><div class="card" id="rsk"><h2>Risk radar</h2><div id="rskb"></div></div><div class="card" id="rdm" data-bal="1"><h2>Long-term plan</h2><div id="rdmb"></div></div></div>
 <div class="dash drisk"><div class="card" id="chl"><h2>Daily challenge</h2><div id="chlb"></div></div><div class="card" id="trc"><h2>Money tree</h2><div id="trcb"></div></div></div>
 <div class="card" id="aic" style="margin-bottom:18px"><h2>Ask your coach</h2><div id="aicb"></div></div>
@@ -380,7 +380,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 var PW="",PWA=0;
 var ENV=["food","daily","bills","fun","buffer"];
 var PAL=["#e8b04a","#6aa6d6","#c47fa8","#7bbf8e","#d98c6a","#9a8fd1"],BASE=[["fees","Fees &amp; goals","#e07a5f"],["save","Savings","#1f9d63"],["food","Food &amp; transport","#d9922b"],["daily","Daily needs","#c98bb9"],["invest","Invest","#4a7fd1"],["bills","Bills","#8a7fb8"],["fun","Fun &amp; other","#5fb3a5"],["buffer","Buffer","#7c8aa5"]],C=BASE.slice();
-var APPV="v14",NAV=[["home","Home","⌂"],["add","Add","+"],["plan","Plan","☰"],["invest","Invest","↗"],["rep","Reports","▤"],["more","More","⋯"]],IC2={more:"<svg viewBox='0 0 24 24'><circle cx='5' cy='12' r='1.6'/><circle cx='12' cy='12' r='1.6'/><circle cx='19' cy='12' r='1.6'/></svg>",home:"<svg viewBox='0 0 24 24'><path d='M3 11l9-8 9 8'/><path d='M5 10v10h5v-6h4v6h5V10'/></svg>",add:"<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 8v8M8 12h8'/></svg>",plan:"<svg viewBox='0 0 24 24'><path d='M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='12' r='2'/><circle cx='17' cy='17' r='2'/></svg>",invest:"<svg viewBox='0 0 24 24'><path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/></svg>",rep:"<svg viewBox='0 0 24 24'><path d='M5 20V10M12 20V4M19 20v-7'/></svg>"};
+var APPV="v16",NAV=[["home","Home","⌂"],["add","Add","+"],["plan","Plan","☰"],["invest","Invest","↗"],["rep","Reports","▤"],["more","More","⋯"]],IC2={more:"<svg viewBox='0 0 24 24'><circle cx='5' cy='12' r='1.6'/><circle cx='12' cy='12' r='1.6'/><circle cx='19' cy='12' r='1.6'/></svg>",home:"<svg viewBox='0 0 24 24'><path d='M3 11l9-8 9 8'/><path d='M5 10v10h5v-6h4v6h5V10'/></svg>",add:"<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 8v8M8 12h8'/></svg>",plan:"<svg viewBox='0 0 24 24'><path d='M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='12' r='2'/><circle cx='17' cy='17' r='2'/></svg>",invest:"<svg viewBox='0 0 24 24'><path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/></svg>",rep:"<svg viewBox='0 0 24 24'><path d='M5 20V10M12 20V4M19 20v-7'/></svg>"};
 function init(){var t=td();return{mv:[],db:[],bi:[],cl:[],nm:{},hide:{},mp:{},bd:[26,31],phase:"upcoming",carry:{},inv:[],inc:[],exp:[],goals:[],hold:[],hist:[],src:["Main income","Side income","Other"],bills:0,e0:0,setup:0,plan:{start:addDays(t,1),exp:0,l:{fees:0,save:0,food:0,daily:0,invest:0,bills:0,fun:0,buffer:0}}}}
 var S=init(),cur="home",typ="i",ed=null,ied=null;
 try{var r=localStorage.getItem("mt2");if(r)S=JSON.parse(r)}catch(e){}
@@ -1096,7 +1096,7 @@ function moveIdle(code){var id=code.replace(":","_"),a=+$("mva_"+id).value,tg=$(
 function spentIdle(code){var id=code.replace(":","_"),k=code.slice(2),a=+$("mva_"+id).value,m=$("mvm_"+id),avail=Math.max(0,(S.carry&&S.carry[k])||0),what=($("mvn_"+id).value||"").trim()||"Spent from leftover money";
  if(!(a>0)||a>avail+.5){m.textContent="Type the amount you spent in the box above (up to "+nf(avail)+").";return}
  var mid=uid(),did=uid(),due=S.phase=="upcoming"?S.plan.start:nextCycleStart(),from=cnameH(k).replace(/&amp;/g,"&")+" leftover";
- S.carry[k]-=a;S.db.push({id:did,n:"Owe myself: "+what,a:a,owe:a,paid:0,due:due,d:td(),self:1,smv:mid});
+ S.carry[k]-=a;S.db.push({id:did,n:"Owe myself: "+what,a:a,owe:a,paid:0,due:due,d:td(),self:1,smv:mid,src:k});
  S.mv.push({id:mid,d:td(),from:code,a:a,to:"self",toLabel:"Spent: "+what+" (owe myself)",fromLabel:from,did:did});
  save();render();toast("Recorded. "+nf(a)+" will be deducted from your next pay")}
 function undoMove(id){var mv=S.mv.filter(function(x){return x.id==id})[0];if(!mv)return;
@@ -1348,7 +1348,42 @@ function restorePlanOnly(i){var x=snapLoad()[i];if(!x)return;var o;try{o=JSON.pa
  var txt=Object.keys(ch).map(function(k){return cname(k)+" "+nf(ch[k][0])+" to "+nf(ch[k][1])}).join(", ");if(!confirm("Bring back only the plan lines from "+new Date(x.t).toLocaleString()+"? Changes: "+txt+". Your income and spending are not touched."))return;
  PW="You restored plan lines only, from "+new Date(x.t).toLocaleString("en-US",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});S.plan.l=Object.assign({},S.plan.l,planCopy(o.plan.l));S.plan.man=1;save();render(false);toast("Plan lines restored. Records untouched")}
 function feedbackReport(){var pl=S.plog||[],au=pl.filter(function(e){return e.auto}).length,t="Money OS "+APPV+" feedback (counts only, no amounts, names or notes)\nDate: "+td()+"\nCycles completed: "+S.hist.length+"\nIncome entries: "+S.inc.length+" | Spending entries: "+S.exp.length+"\nGoals: "+S.goals.length+" | Debts: "+S.db.length+" | Investments: "+S.inv.length+" | Custom lines: "+S.cl.length+" | Bills: "+S.bi.length+"\nPlan changes logged: "+pl.length+" (automatic: "+au+") | Plan locked: "+(S.plan.lock?"yes":"no")+"\nPlan check issues right now: "+auditIssues().length+"\nSession snapshots kept: "+snapLoad().length+"\nUsing sample data: "+(S.demo?"yes":"no")+"\n\nWhat worked well:\n\nWhat confused or annoyed me:\n\nWhat I wish it did:\n",o=$("fbo");o.value=t;o.style.display="";o.focus();o.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}try{if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("fbm").textContent="Copied. Fill in the three questions at the bottom, then paste it."},function(){})}catch(e){}$("fbm").textContent=ok?"Copied. Fill in the three questions at the bottom, then paste it.":"Select the text above and copy it."}
-render=(function(o){return function(k){o(k);try{auditUI();planLogUI()}catch(e){}}})(render);
+render=(function(o){return function(k){o(k);try{auditUI();planLogUI();mc16()}catch(e){}}})(render);
+
+/* ===== v16: money check ===== */
+var BK=null,BKS=false,XF={from:"",to:""},CUD="";
+function dayOf(n){var d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}
+function loggedD(d){return !!(S.logd&&S.logd[d])||S.exp.some(function(e){return e.d==d&&!isP(e)})||S.inc.some(function(i){return i.d==d})}
+function srcOf(d){if(d.src)return d.src;var m=(S.mv||[]).filter(function(x){return x.id==d.smv})[0];return m&&m.from?m.from.replace("e:",""):"daily"}
+function payBackSelf(id){var d=dbt(id);if(!d)return;var a=Math.max(0,d.owe-d.paid),k=srcOf(d),t=td(),rid=uid();if(a<=0)return;
+ PW="You paid yourself back into "+cname(k);S.exp.push({d:t,c:k,a:a,p:1,n:"Planned: Paid back what I borrowed",did:id,rid:rid});d.paid+=a;d.pays=d.pays||[];d.pays.push({rid:rid,d:t,a:a,src:"back"});
+ var cut=Math.min(S.plan.l.fees||0,a);S.plan.l.fees=(S.plan.l.fees||0)-cut;S.plan.l[k]=(S.plan.l[k]||0)+a;S.plan.man=1;save();render(false);toast(nf(a)+" is back in "+cname(k))}
+function xfPick(w,k){XF[w]=k;mc16()}
+function xfGo(){var a=+$("xfa").value,fr=XF.from,to=XF.to;if(!fr||!to||fr==to||!(a>0)){$("xfm").textContent="Pick two different envelopes and an amount.";return}
+ var av=funded(fr)-spent(fr);if(a>av+.5){$("xfm").textContent=cname(fr)+" only has "+nf(Math.max(0,av))+" left.";return}
+ var id=uid(),t=td();PW="You moved "+nf(a)+" from "+cname(fr)+" to "+cname(to);S.exp.push({d:t,c:fr,a:-a,p:1,n:"Planned: Moved to "+cname(to),xf:id},{d:t,c:to,a:a,p:1,n:"Planned: Moved from "+cname(fr),xf:id});
+ S.plan.l[fr]=(S.plan.l[fr]||0)-a;S.plan.l[to]=(S.plan.l[to]||0)+a;S.plan.man=1;S.xfl=S.xfl||[];S.xfl.push({id:id,d:t,a:a,fr:fr,to:to});XF={from:"",to:""};save();render(false);toast("Moved "+nf(a)+" to "+cname(to))}
+function xfUndo(id){var x=(S.xfl||[]).filter(function(q){return q.id==id})[0];if(!x)return;S.exp=S.exp.filter(function(e){return e.xf!=id});PW="You undid a move between envelopes";S.plan.l[x.fr]=(S.plan.l[x.fr]||0)+x.a;S.plan.l[x.to]=(S.plan.l[x.to]||0)-x.a;S.xfl=S.xfl.filter(function(q){return q.id!=id});save();render(false);toast("Move undone")}
+function bkGo(){var v=$("bkv").value;if(v==="")return;var b=+v,tr=sm(ENV.map(function(k){return{a:funded(k)-spent(k)}}))+spareTot()+(BKS?efund():0);BK={b:b,tr:tr,d:Math.round(b-tr)};S.bkl=S.bkl||[];S.bkl.push({d:td(),gap:BK.d});while(S.bkl.length>30)S.bkl.shift();if(BK.d==0)S.bkm=td();save();mc16()}
+function bkLog(){if(!BK||BK.d>=0)return;var k=$("bkk").value||"daily";S.exp.push({d:td(),c:k,a:-BK.d,n:"Untracked spending (bank check)",kd:"oneoff"});S.bkm=td();BK=null;save();render(false);toast("Logged. You now match your bank")}
+function bkSav(){BKS=!BKS;BK=null;mc16()}
+function nothing(d){S.logd=S.logd||{};S.logd[d]=1;save();render(true)}
+function addFor(d){go("add");try{$("qd").value=d}catch(e){}}
+function mc16(){var el=$("mc");if(!el)return;var h="<h2>Money check</h2>",miss=[];
+ for(var i=0;i<5;i++){var d=dayOf(i);if(!loggedD(d))miss.push(d)}
+ if(S.phase=="active"||S.phase=="upcoming"){
+ h+="<div class='mu'>"+(miss.length?"Days with nothing logged. Tap to catch up:":"✓ Every recent day is logged.")+"</div>"+miss.map(function(d){return "<div class='li' style='padding:5px 0'><span>"+fd(d)+"</span><span><button class='sm' onclick=\"addFor('"+d+"')\">Add spending</button> <button class='g sm' onclick=\"nothing('"+d+"')\">Spent nothing</button></span></div>"}).join("");
+ var ls=(S.bkl||[]).slice(-1)[0],ago=S.bkm?dif(td(),S.bkm):null;
+ h+="<div style='margin-top:12px'><b>Does it match your bank?</b> <span class='mu'>"+(ago==null?"Never checked":ago==0?"Matched today":"Last matched "+ago+" days ago")+"</span><div class='mu'>Type what is in the account you spend from.</div><div class='row'><input id='bkv' type='number' inputmode='decimal' placeholder='Bank or M-Pesa balance'><button onclick='bkGo()'>Check</button></div><div class='row'><span class='mpl"+(BKS?" on":"")+"' onclick='bkSav()'>My savings are in this account too</span></div>";
+ if(BK){var tot=sm(ENV.map(function(k){return{a:funded(k)-spent(k)}})),sp=spareTot();h+="<div class='ban'>Your envelopes"+(sp?" and spare cash":"")+(BKS?" and savings":"")+" add up to <b>"+f(BK.tr)+"</b>. Bank says <b>"+f(BK.b)+"</b>. "+(BK.d==0?"<span class='pos'>✓ A perfect match.</span>":BK.d<0?"You are short <b>"+f(-BK.d)+"</b>: spending you have not logged.<div class='row'><select id='bkk'>"+ENV.map(function(k){return "<option value='"+k+"'"+(k=="daily"?" selected":"")+">"+cnameH(k)+"</option>"}).join("")+"</select><button onclick='bkLog()'>Log "+f(-BK.d)+" as untracked</button></div>":"You have <b>"+f(BK.d)+"</b> more than the app expects: an unlogged income or refund, or something logged twice.")+"</div>"}
+ h+="</div>";
+ var ev=ENV.filter(function(k){return funded(k)>0||spent(k)>0}),neg=ev.filter(function(k){return funded(k)-spent(k)<0});
+ h+="<div style='margin-top:12px'><b>Envelopes</b>"+ev.map(function(k){var fu=funded(k),sp=spent(k),l=fu-sp,pc=fu>0?Math.min(100,sp/fu*100):100,c=l<0?"#ef5b5b":pc>85?"#e0952a":"#22c58b";return "<div class='li' style='display:block;padding:6px 0'><div style='display:flex;justify-content:space-between'><span>"+cnameH(k)+"</span><span style='color:"+c+"'>"+(l<0?"over by "+f(-l):f(l)+" left")+"</span></div><div class='mb'><i style='width:"+(100-pc)+"%;background:"+c+"'></i></div></div>"}).join("")+"</div>";
+ if(ev.length>1){if(neg.length&&!XF.to)XF.to=neg[0];var need=neg.length?Math.ceil(spent(neg[0])-funded(neg[0])):"";
+  h+="<div style='margin-top:12px'><b>Move money between envelopes</b>"+(neg.length?"<div class='mu'>"+cnameH(neg[0])+" is over. Cover it from an envelope that has room.</div>":"")+"<div class='mu'>From</div>"+ev.map(function(k){return "<span class='mpl"+(XF.from==k?" on":"")+"' onclick=\"xfPick('from','"+k+"')\">"+cnameH(k)+" "+f(Math.max(0,funded(k)-spent(k)))+"</span>"}).join("")+"<div class='mu'>To</div>"+ev.map(function(k){return "<span class='mpl"+(XF.to==k?" on":"")+"' onclick=\"xfPick('to','"+k+"')\">"+cnameH(k)+"</span>"}).join("")+"<div class='row'><input id='xfa' type='number' inputmode='decimal' placeholder='Amount' value='"+need+"'><button onclick='xfGo()'>Move</button></div><div class='mu' id='xfm'></div>"+(S.xfl||[]).slice(-2).map(function(x){return "<div class='li' style='padding:4px 0'><span class='mu'>"+fd(x.d)+": "+f(x.a)+" "+cnameH(x.fr)+" → "+cnameH(x.to)+"</span><button class='g sm' onclick=\"xfUndo('"+x.id+"')\">Undo</button></div>"}).join("")+"</div>"}}
+ var ds=(S.db||[]).filter(function(d){return d.self&&d.owe-d.paid>0});
+ if(ds.length)h+="<div style='margin-top:12px'><b>You owe yourself</b>"+ds.map(function(d){var k=srcOf(d);return "<div class='li' style='display:block;padding:6px 0'><div style='display:flex;justify-content:space-between'><span>Borrowed from <b>"+cnameH(k)+"</b>: "+esc(d.n.replace("Owe myself: ",""))+"</span><b class='neg'>"+f(d.owe-d.paid)+"</b></div><div class='row'><button class='sm' onclick='payBackSelf("+d.id+")'>Pay back to "+cnameH(k)+"</button></div></div>"}).join("")+"</div>";
+ el.innerHTML=h;el.style.display=(S.phase=="none"&&!ds.length)?"none":""}
 var SNAPK="mt2_snaps";
 function snapLoad(){try{return JSON.parse(localStorage.getItem(SNAPK)||"[]")}catch(e){return[]}}
 function snapPut(a){while(a.length){try{localStorage.setItem(SNAPK,JSON.stringify(a));return}catch(e){a.shift()}}}
